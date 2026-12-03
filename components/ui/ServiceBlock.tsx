@@ -25,11 +25,11 @@ export default function ServiceBlock({
   const avecImage = Boolean(block.image)
 
   const titre = (
-    <h2 className={`flex flex-col items-center gap-3 font-display text-2xl font-bold leading-tight text-nuit md:text-[1.9rem] ${avecImage ? 'lg:flex-row lg:items-center' : 'md:flex-row md:justify-center'}`}>
+    <h2 className={`flex flex-col items-center gap-3 font-display text-2xl font-bold leading-tight text-nuit md:text-[1.9rem] ${avecImage ? 'lg:flex-row lg:items-center' : 'text-center'}`}>
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-primary/10 text-primary" aria-hidden="true">
         <BlockIcon heading={block.heading} className="h-6 w-6" anime />
       </span>
-      <span className={avecImage ? undefined : 'md:text-center'}>{block.heading}</span>
+      <span>{block.heading}</span>
     </h2>
   )
 
