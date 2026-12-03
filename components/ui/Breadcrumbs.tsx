@@ -16,7 +16,7 @@ export default function Breadcrumbs({
   return (
     <nav
       aria-label="Fil d'Ariane"
-      className={clair ? 'text-[13px] text-white/75 sm:text-sm' : 'container-site pt-4 text-sm text-slate-500'}
+      className={clair ? 'text-[13px] text-white/75 sm:text-sm [&_a]:text-white/80 [&_a:hover]:text-white' : 'container-site pt-4 text-sm text-slate-500'}
     >
       <script
         type="application/ld+json"
