@@ -12,10 +12,10 @@ une seule relecture à froid (Opus neuf) sur l'aperçu. Mac de 8 Go : un seul bu
 - [x] Zones : bloc 1, cartes fixes des prestations, texte de la commune mot pour mot, fonds alternés, FAQ, formulaire de fin
 - [x] Prestations : bloc 1 (titre dégât des eaux raccourci), présentation mot pour mot, FAQ, formulaire de fin
 - [x] Tarifs : bloc 1 (fourchette 200 à 400 € déjà sourcée), texte d'ouverture mot pour mot
-- [ ] Table des largeurs du titre (Bricolage Grotesque gras, mesurée au navigateur)
-- [ ] Build local, captures 390 / 485 / 820 / 1440 regardées, accueil 390 identique
-- [ ] Push de la branche, aperçu + lien de partage
-- [ ] Contrôles : check-nettete, audit-design 11 et 12, check-texte --interieure, footprint --depuis origin/main, vitesse mobile (3 mesures, médiane), curl des recherches, tout par controle.sh
+- [x] Table des largeurs du titre (Bricolage Grotesque gras, mesurée au navigateur)
+- [x] Build local, captures 390 / 485 / 820 / 1440 regardées, accueil 390 identique
+- [x] Push de la branche, aperçu + lien de partage
+- [x] Contrôles : check-nettete, audit-design 11 et 12, check-texte --interieure, footprint --depuis origin/main, vitesse mobile (3 mesures, médiane), curl des recherches, tout par controle.sh (533c8bf : nettete, design 11-12 sur 6 pages, texte x3, footprint complet, vitesse 97/99/99 → 98/98/98, 28 recherches gardées ; Trélazé passé sur la photo urgence, mur flou derrière le titre)
 - [ ] Relecture à froid (1 sous-agent Opus neuf), chaque défaut revérifié
 - [ ] Compte rendu à Rémy + question du GO
 - [ ] Après GO : merge, curl 200, Rank OS (travaux + capture), Docteur « Terminé », indexation des seules pages non indexées, mesure J+14, docs/ETAT.md, check-fin-de-site CODE 0
