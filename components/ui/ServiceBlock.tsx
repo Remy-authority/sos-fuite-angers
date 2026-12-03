@@ -29,7 +29,7 @@ export default function ServiceBlock({
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-primary/10 text-primary" aria-hidden="true">
         <BlockIcon heading={block.heading} className="h-6 w-6" anime />
       </span>
-      <span>{block.heading}</span>
+      <span className={avecImage ? undefined : 'md:text-center'}>{block.heading}</span>
     </h2>
   )
 
