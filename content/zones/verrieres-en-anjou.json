@@ -51,5 +51,12 @@
   "imageAlt": "Sonde d'écoute posée au pied d'un mur sur un parquet, appareil tenu en main",
   "population": 8116,
   "distanceKm": 7.8,
-  "codeInsee": "49323"
+  "codeInsee": "49323",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Verrières-en-Anjou"
+    ],
+    "phrase": "Commune née en 2016 à l'est d'Angers, riche en lotissements récents."
+  }
 }

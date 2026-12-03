@@ -52,5 +52,12 @@
   "imageAlt": "Technicien qui règle un déshumidificateur et un ventilateur de séchage dans une pièce après un dégât des eaux",
   "population": 3685,
   "distanceKm": 5.8,
-  "codeInsee": "49278"
+  "codeInsee": "49278",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Sainte-Gemmes-sur-Loire"
+    ],
+    "phrase": "Entre Loire et Maine, nous trouvons la fuite puis aidons à sécher."
+  }
 }

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { BlockIcon } from './ServiceIcon'
 import Apparition from './Apparition'
+import Paragraphes from './Paragraphes'
 import { extractNumberedSteps, decoupeParagraphes } from '@/lib/text'
 import type { ContentBlock } from '@/lib/content'
 
@@ -25,7 +26,7 @@ export default function ServiceBlock({
   const avecImage = Boolean(block.image)
 
   const titre = (
-    <h2 className={`flex flex-col items-center gap-3 font-display text-2xl font-bold leading-tight text-nuit md:text-[1.9rem] ${avecImage ? 'lg:flex-row lg:items-center' : 'md:flex-row md:justify-center'}`}>
+    <h2 className={`flex flex-col items-center gap-3 font-display text-2xl font-bold leading-tight text-nuit md:text-[1.9rem] ${avecImage ? 'lg:flex-row lg:items-center' : 'text-center'}`}>
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-primary/10 text-primary" aria-hidden="true">
         <BlockIcon heading={block.heading} className="h-6 w-6" anime />
       </span>
@@ -54,11 +55,7 @@ export default function ServiceBlock({
       </ol>
     </>
   ) : (
-    decoupeParagraphes(block.body).map((p, i) => (
-      <p key={i} className="mt-4 leading-relaxed text-slate-700">
-        {p}
-      </p>
-    ))
+    <Paragraphes morceaux={decoupeParagraphes(block.body)} className="mt-4 leading-relaxed text-slate-700" />
   )
 
   if (!avecImage) {
@@ -71,7 +68,7 @@ export default function ServiceBlock({
   }
 
   return (
-    <Apparition className="glisse grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+    <Apparition className="glisse grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
       <div className={`text-center lg:text-left ${inverse ? 'lg:order-2' : ''}`}>
         {titre}
         {corps}

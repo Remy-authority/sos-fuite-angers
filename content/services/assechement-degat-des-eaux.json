@@ -54,5 +54,12 @@
       "a": "Non. La convention IRSI concerne uniquement les sinistres en immeuble collectif (copropriétés) et les logements en location avec plusieurs assureurs concernés. Dans une maison individuelle, c'est votre propre contrat multirisques habitation qui s'applique directement."
     }
   ],
-  "image": "/services/assechement-degat-des-eaux.jpg"
+  "image": "/services/assechement-degat-des-eaux.jpg",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite & assèchement",
+      "après dégât des eaux à Angers"
+    ],
+    "phrase": "D'abord trouver l'origine du dégât des eaux, puis assécher."
+  }
 }

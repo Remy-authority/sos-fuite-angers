@@ -54,5 +54,12 @@
       "a": "Entre 1 h 30 et 4 h selon la longueur du réseau, la profondeur de la canalisation et la nature du sol. Nous vous donnons une estimation avant de démarrer l'intervention."
     }
   ],
-  "image": "/services/recherche-fuite-canalisation-enterree.jpg"
+  "image": "/services/recherche-fuite-canalisation-enterree.jpg",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite sur",
+      "canalisation enterrée à Angers"
+    ],
+    "phrase": "Corrélation acoustique et gaz traceur, sans tranchée inutile."
+  }
 }

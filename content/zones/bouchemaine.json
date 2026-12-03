@@ -51,5 +51,12 @@
   "imageAlt": "Appareil d'écoute acoustique posé sur une pelouse, capteur au sol, pour localiser une fuite enterrée",
   "population": 6580,
   "distanceKm": 7.5,
-  "codeInsee": "49035"
+  "codeInsee": "49035",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Bouchemaine"
+    ],
+    "phrase": "Au confluent de la Maine et de la Loire, sur des terrains argileux."
+  }
 }

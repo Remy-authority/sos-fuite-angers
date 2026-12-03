@@ -12,7 +12,8 @@ import {
 } from '@/lib/content'
 import { buildMetadata, articleJsonLd, jsonLdScript } from '@/lib/seo'
 import { siteConfig } from '@/config/site.config'
-import Breadcrumbs from '@/components/ui/Breadcrumbs'
+import ArticleHero from '@/components/sections/ArticleHero'
+import FormulaireArticle from '@/components/ui/FormulaireArticle'
 import Faq from '@/components/ui/Faq'
 import CtaBanner from '@/components/ui/CtaBanner'
 
@@ -54,6 +55,17 @@ const mdxComponents = {
   ),
 }
 
+/**
+ * Coupe le corps avant sa 3e partie « ## » (la 2e s'il n'y en a que deux) : le formulaire de
+ * l'article s'y pose seul (#R89). Moins de deux parties : pas de coupe, pas de formulaire au milieu.
+ */
+function couperAuMilieu(md: string): [string, string] | null {
+  const pos = Array.from(md.matchAll(/^## /gm), (m) => m.index ?? 0)
+  if (pos.length < 2) return null
+  const i = pos.length >= 3 ? pos[2] : pos[1]
+  return [md.slice(0, i), md.slice(i)]
+}
+
 export default function ArticlePage({ params }: { params: { slug: string } }) {
   const article = getArticle(params.slug)
   if (!article) notFound()
@@ -62,6 +74,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const linked = getServices().filter((s) => article.relatedServices.includes(s.slug))
   const related = getRelatedConseils(article, 3)
   const readingMin = readingTimeMinutes(article.content)
+  // Photo du bloc 1 au téléphone : celle de la prestation liée (public/bloc1/tel).
+  const photoTel =
+    article.relatedServices.find((r) => linked.some((s) => s.slug === r)) ?? 'detection-fuite-non-destructive'
 
   return (
     <>
@@ -69,48 +84,36 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd(article)) }}
       />
-      <Breadcrumbs
-        items={[
+      <ArticleHero
+        titre={article.title}
+        categorie={article.category}
+        description={article.description}
+        meta={
+          <>
+            <time dateTime={article.date}>{formatDateFr(article.date)}</time>
+            <span aria-hidden="true"> · </span>
+            {readingMin} min de lecture
+          </>
+        }
+        couverture={article.cover}
+        photoTel={photoTel}
+        fil={[
           { name: 'Accueil', path: '/' },
           { name: 'Conseils', path: '/conseils' },
           { name: article.title, path: `/conseils/${article.slug}` },
         ]}
       />
 
-      <article className="container-site section">
-        {/* En-tête d'article */}
-        <header className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">{article.category}</p>
-          <h1 className="mt-2 text-3xl leading-tight md:text-4xl">{article.title}</h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
-            <time dateTime={article.date}>{formatDateFr(article.date)}</time>
-            <span className="text-slate-300" aria-hidden="true">•</span>
-            <span>{readingMin} min de lecture</span>
-            <span className="text-slate-300" aria-hidden="true">•</span>
-            <span>{article.category}</span>
-          </div>
-        </header>
-
-        {/* Cover */}
-        {article.cover && (
-          <figure className="mx-auto mt-8 max-w-4xl">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-card shadow-sm">
-              <Image
-                src={article.cover}
-                alt={article.title}
-                fill
-                sizes="(min-width: 1024px) 896px, 100vw"
-                className="object-cover"
-                priority
-              />
+      <article className="container-site pb-16 pt-8 md:pb-20 md:pt-12">
+        {/* Corps, coupé avant sa 3e partie pour y poser le formulaire (#R89) */}
+        {(couperAuMilieu(article.content) ?? [article.content]).map((md, i) => (
+          <div key={i}>
+            {i === 1 && <FormulaireArticle />}
+            <div className="prose-content article-prose mx-auto max-w-3xl">
+              <MDXRemote source={md} components={mdxComponents} />
             </div>
-          </figure>
-        )}
-
-        {/* Corps */}
-        <div className="prose-content article-prose mx-auto mt-10 max-w-3xl">
-          <MDXRemote source={article.content} components={mdxComponents} />
-        </div>
+          </div>
+        ))}
 
         {/* Maillage interne : services liés */}
         {linked.length > 0 && (
@@ -121,7 +124,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
-                    className="inline-flex rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm hover:border-primary hover:text-primary"
+                    className="inline-flex rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm hover:border-primary hover:text-primary"
                   >
                     {s.navTitle}
                   </Link>

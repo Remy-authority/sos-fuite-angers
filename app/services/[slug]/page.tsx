@@ -6,16 +6,20 @@ import { getService, getServices, getRelatedArticles } from '@/lib/content'
 import { buildMetadata, serviceJsonLd, jsonLdScript } from '@/lib/seo'
 import { siteConfig } from '@/config/site.config'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
+import Hero from '@/components/sections/Hero'
+import { largeurTitre, nomPhoto } from '@/lib/largeur-titre'
 import Faq from '@/components/ui/Faq'
 import CtaBanner from '@/components/ui/CtaBanner'
 import ServiceBlock from '@/components/ui/ServiceBlock'
 import Apparition from '@/components/ui/Apparition'
 import { BlockIcon } from '@/components/ui/ServiceIcon'
-import { LIBELLE_DEVIS } from '@/lib/cta'
+import Paragraphes from '@/components/ui/Paragraphes'
+import { decoupeParagraphes } from '@/lib/text'
 
 /**
- * Page d'une prestation (refonte du 18/11/2026) : en-tête texte + photo de la prestation,
- * trois repères à icônes dessinées, blocs alternés photo / texte, renvoi vers les tarifs,
+ * Page d'une prestation (Rémy 30/11/2026) : le bloc 1 de l'accueil avec la photo de LA prestation,
+ * son titre, une phrase et le formulaire court ; puis sa présentation mot pour mot, trois repères à
+ * icônes dessinées, blocs alternés photo / texte, renvoi vers les tarifs,
  * prestations liées, conseils, FAQ et formulaire de fin. Aucun numéro, aucune promesse de délai.
  */
 export const dynamicParams = false
@@ -41,12 +45,21 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
 
   const related = getServices().filter((s) => service.relatedServices.includes(s.slug))
   const articles = getRelatedArticles(service.slug).slice(0, 6)
-  const firstBlockImageIndex = service.blocks.findIndex((b) => b.image)
   let rangImage = 0
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(serviceJsonLd(service)) }} />
+      <Hero
+        page={{
+          surtitre: 'Prestation',
+          titre: service.bloc1.titre,
+          largeurEm: largeurTitre(service.bloc1.titre),
+          phrase: service.bloc1.phrase,
+          photo: nomPhoto(service.image),
+          alt: service.h1,
+        }}
+      />
       <Breadcrumbs
         items={[
           { name: 'Accueil', path: '/' },
@@ -55,29 +68,14 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         ]}
       />
 
-      {/* En-tête : texte à gauche, photo de la prestation à droite ; centré au téléphone */}
-      <section className="container-site pb-10 pt-6 md:pb-14">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="text-center lg:col-span-6 lg:text-left">
-            <p className="surtitre justify-center lg:justify-start">Prestation</p>
-            <h1 className="font-display text-[1.75rem] font-bold leading-tight text-nuit sm:text-4xl md:text-[2.5rem]">{service.h1}</h1>
-            <p className="mt-5 text-[1.05rem] leading-relaxed text-slate-700">{service.intro}</p>
-            <a
-              href="#devis"
-              className="btn-accent mt-7"
-            >
-              {LIBELLE_DEVIS}
-            </a>
-          </div>
-          {service.image && (
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-panel shadow-panel lg:col-span-6">
-              <Image src={service.image} alt={service.h1} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            </div>
-          )}
+      {/* Présentation de la prestation, mot pour mot, et ses trois repères */}
+      <section className="container-site pb-6 pt-6 md:pb-16">
+        <div className="mx-auto max-w-3xl">
+          <Paragraphes morceaux={decoupeParagraphes(service.intro)} className="mt-3 text-center text-[1.05rem] leading-relaxed text-slate-700 first:mt-0" />
         </div>
 
         {/* Trois repères, icônes qui se dessinent */}
-        <ul className="mt-10 grid gap-4 sm:grid-cols-3" role="list">
+        <ul className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-3" role="list">
           {service.bullets.map((b, i) => (
             <Apparition
               as="li"
@@ -100,7 +98,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         return (
           <section key={b.heading} className={`section ${i % 2 === 0 ? 'bg-neige' : 'bg-white'}`}>
             <div className="container-site">
-              <ServiceBlock block={b} eager={i === firstBlockImageIndex} inverse={inverse} />
+              <ServiceBlock block={b} inverse={inverse} />
             </div>
           </section>
         )

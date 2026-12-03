@@ -6,10 +6,19 @@ import type { FaqItem } from '@/lib/content'
  * Rendu uniquement si des Q/R existent (aucune FAQ factice). Les Q/R viennent
  * du SEO (ST-2) / Rédacteur (ST-5) via content/*.json.
  */
-export default function Faq({ items, title = 'Questions fréquentes' }: { items: FaqItem[]; title?: string }) {
+export default function Faq({
+  items,
+  title = 'Questions fréquentes',
+  fond = 'bg-light',
+}: {
+  items: FaqItem[]
+  title?: string
+  /** Fond du bloc, pour ne jamais coller deux blocs de même couleur. */
+  fond?: string
+}) {
   if (!items?.length) return null
   return (
-    <section className="section bg-light" aria-labelledby="faq-title">
+    <section className={`section ${fond}`} aria-labelledby="faq-title">
       <div className="container-site max-w-3xl">
         <div className="text-center">
           <p className="surtitre justify-center">FAQ</p>

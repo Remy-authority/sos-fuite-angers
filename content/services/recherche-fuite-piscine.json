@@ -54,5 +54,12 @@
       "a": "La réparation est réalisée par l'entreprise de piscine ou le pisciniste de votre choix sur la base de notre rapport. Si la fuite est sur le liner, un spécialiste liner procède à la soudure ou au remplacement. Si c'est une canalisation enterrée, un plombier intervient."
     }
   ],
-  "image": "/services/recherche-fuite-piscine.jpg"
+  "image": "/services/recherche-fuite-piscine.jpg",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite",
+      "de piscine à Angers"
+    ],
+    "phrase": "Liner, bonde de fond, buses : sans vider le bassin, le plus souvent."
+  }
 }

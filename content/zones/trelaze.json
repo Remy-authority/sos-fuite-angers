@@ -47,9 +47,16 @@
       "a": "Oui, comme toutes les communes de l'est et du sud de l'agglomération, dans notre secteur de 40 km autour d'Angers."
     }
   ],
-  "image": "/services/recherche-fuite-encastree-mur.jpg",
-  "imageAlt": "Caméra thermique tenue en main face au bas d'un mur, trace de fuite visible à l'écran",
+  "image": "/services/urgence-fuite-eau.jpg",
+  "imageAlt": "Plombier à genoux sous un évier, clé serrée sur la canalisation en cuivre, sac d'outils ouvert à côté",
   "population": 16333,
   "distanceKm": 7.2,
-  "codeInsee": "49353"
+  "codeInsee": "49353",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Trélazé"
+    ],
+    "phrase": "Ancienne cité ardoisière : maisons ouvrières et pavillons récents."
+  }
 }
