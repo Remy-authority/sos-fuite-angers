@@ -7,7 +7,7 @@ import NetteteApresChargement from '@/components/ui/NetteteApresChargement'
  * titre (le seul H1), description, date et temps de lecture. PAS de formulaire ici : le lecteur
  * vient chercher une réponse, le formulaire est posé au milieu de l'article (FormulaireArticle).
  * Bloc moins haut que celui des prestations, pour que le texte arrive vite à l'écran.
- * Photo : ordinateur = couverture de l'article ; téléphone et tablette = photo verticale de la
+ * Photo : ordinateur = photo de la prestation liée (public/bloc1/ordi) ; téléphone et tablette = photo verticale de la
  * prestation liée (public/bloc1/tel, nette en densité 3), d'abord légère puis nette au chargement.
  */
 export default function ArticleHero({
@@ -15,7 +15,6 @@ export default function ArticleHero({
   categorie,
   description,
   meta,
-  couverture,
   photoTel,
   fil,
 }: {
@@ -28,16 +27,16 @@ export default function ArticleHero({
   fil: { name: string; path: string }[]
 }) {
   const commun = { alt: titre, priority: true, quality: 72, fill: true }
-  const srcOrdi = couverture
-    ? getImageProps({ ...commun, src: couverture, sizes: '100vw' }).props.srcSet
-    : undefined
+  // Ordinateur : photo de LA prestation liée (2 880 px, nette en plein cadre à 1440 px x2) ; les
+  // couvertures d'articles (1 280 à 1 600 px) sortaient floues (check-nettete 0,44, 04/12).
+  const srcOrdi = getImageProps({ ...commun, src: `/bloc1/ordi/${photoTel}.webp`, sizes: '100vw' }).props.srcSet
   const { props: { srcSet: srcTel, ...img } } = getImageProps({ ...commun, src: `/bloc1/tel/${photoTel}.webp`, sizes: TAILLES_TEL_LEGERE })
   const ombre = '[text-shadow:0_1px_12px_rgb(0_0_0/0.45)]'
 
   return (
     <section className="relative isolate flex min-h-[68svh] items-center overflow-hidden bg-nuit lg:min-h-[520px]" aria-labelledby="titre-article">
       <picture>
-        {srcOrdi && <source media="(min-width: 1024px)" srcSet={srcOrdi} sizes="100vw" />}
+        <source media="(min-width: 1024px)" srcSet={srcOrdi} sizes="100vw" />
         <img
           {...img}
           style={undefined}
@@ -49,7 +48,7 @@ export default function ArticleHero({
       </picture>
       <NetteteApresChargement />
       <div
-        className="absolute inset-0 -z-10 bg-neutral-950/55 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(6_20_38/0.78)_0%,rgb(6_20_38/0.6)_50%,rgb(6_20_38/0.2)_100%)]"
+        className="absolute inset-0 -z-10 bg-neutral-950/55 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(6_20_38/0.56)_0%,rgb(6_20_38/0.42)_50%,rgb(6_20_38/0.1)_100%)]"
         aria-hidden="true"
       />
       <div className="container-site w-full py-10 lg:max-w-7xl lg:py-14">
