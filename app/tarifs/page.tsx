@@ -280,7 +280,7 @@ export default function Tarifs() {
       </section>
 
       <section className="section bg-nuit text-white" aria-labelledby="aides-titre">
-        <div className="container-site grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="container-site grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="relative aspect-[3/2] w-full overflow-hidden rounded-panel lg:col-span-5">
             <Image
               src="/services/urgence-fuite-eau-robinet.jpg"

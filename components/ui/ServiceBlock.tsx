@@ -71,7 +71,7 @@ export default function ServiceBlock({
   }
 
   return (
-    <Apparition className="glisse grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+    <Apparition className="glisse grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
       <div className={`text-center lg:text-left ${inverse ? 'lg:order-2' : ''}`}>
         {titre}
         {corps}

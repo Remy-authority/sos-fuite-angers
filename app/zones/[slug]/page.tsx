@@ -119,7 +119,7 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
 
       {/* Secteur : carte compacte à gauche, autres communes à droite */}
       <section className={`section ${zone.blocks.length % 2 === 0 ? 'bg-white' : 'bg-neige'}`} aria-labelledby="communes-titre">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,460px)] lg:justify-center lg:gap-16">
+        <div className="container-site grid items-start gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,460px)] lg:justify-center lg:gap-16">
           <CarteSecteur compacte commune={zone.slug} titre={`${zone.name} dans notre secteur de 40 km`} />
 
           <div>
