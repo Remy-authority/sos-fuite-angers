@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { BlockIcon } from './ServiceIcon'
 import Apparition from './Apparition'
+import Paragraphes from './Paragraphes'
 import { extractNumberedSteps, decoupeParagraphes } from '@/lib/text'
 import type { ContentBlock } from '@/lib/content'
 
@@ -54,11 +55,7 @@ export default function ServiceBlock({
       </ol>
     </>
   ) : (
-    decoupeParagraphes(block.body).map((p, i) => (
-      <p key={i} className="mt-4 leading-relaxed text-slate-700">
-        {p}
-      </p>
-    ))
+    <Paragraphes morceaux={decoupeParagraphes(block.body)} className="mt-4 leading-relaxed text-slate-700" />
   )
 
   if (!avecImage) {

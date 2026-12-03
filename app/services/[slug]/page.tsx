@@ -13,6 +13,8 @@ import CtaBanner from '@/components/ui/CtaBanner'
 import ServiceBlock from '@/components/ui/ServiceBlock'
 import Apparition from '@/components/ui/Apparition'
 import { BlockIcon } from '@/components/ui/ServiceIcon'
+import Paragraphes from '@/components/ui/Paragraphes'
+import { decoupeParagraphes } from '@/lib/text'
 
 /**
  * Page d'une prestation (Rémy 30/11/2026) : le bloc 1 de l'accueil avec la photo de LA prestation,
@@ -67,8 +69,10 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       />
 
       {/* Présentation de la prestation, mot pour mot, et ses trois repères */}
-      <section className="container-site pb-12 pt-6 md:pb-16">
-        <p className="mx-auto max-w-3xl text-center text-[1.05rem] leading-relaxed text-slate-700">{service.intro}</p>
+      <section className="container-site pb-6 pt-6 md:pb-16">
+        <div className="mx-auto max-w-3xl">
+          <Paragraphes morceaux={decoupeParagraphes(service.intro)} className="mt-3 text-center text-[1.05rem] leading-relaxed text-slate-700 first:mt-0" />
+        </div>
 
         {/* Trois repères, icônes qui se dessinent */}
         <ul className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-3" role="list">

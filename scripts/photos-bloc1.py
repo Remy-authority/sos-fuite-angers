@@ -26,7 +26,7 @@ PHOTOS = {
     "detection-fuite-non-destructive": ("services/detection-fuite-non-destructive.jpg", 0.45),
     "recherche-fuite-canalisation-enterree": ("services/recherche-fuite-canalisation-enterree.jpg", 0.42),
     "recherche-fuite-encastree": ("services/recherche-fuite-encastree.jpg", 0.55),
-    "recherche-fuite-piscine": ("services/recherche-fuite-piscine.jpg", 0.74),
+    "recherche-fuite-piscine": ("services/recherche-fuite-piscine.jpg", 0.70),  # 0,74 coupait la tête au téléphone (relecture 04/12)
     "urgence-fuite-eau": ("services/urgence-fuite-eau.jpg", 0.56),
     "recherche-fuite-encastree-sol": ("services/recherche-fuite-encastree-sol.jpg", 0.58),
     "zone-sol": ("zones/zone-sol.jpg", 0.47),

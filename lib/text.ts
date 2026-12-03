@@ -36,28 +36,55 @@ export function extractNumberedSteps(body: string): NumberedSteps | null {
   return { lead, steps }
 }
 
+/** Un morceau de texte affiché : un paragraphe, ou une phrase-liste rendue en puces. */
+export type Morceau = string | { lead: string; puces: string[] }
+
 /**
  * Découpe un corps de bloc en paragraphes de `max` mots au plus (règle #R67 : 45 mots par
  * paragraphe sur les pages intérieures), aux fins de phrase, sans changer un mot. Un double
- * saut de ligne dans le texte force une coupure.
+ * saut de ligne dans le texte force une coupure. Une phrase seule de plus de `max` mots est
+ * coupée à ses deux-points ; si elle énumère au moins trois éléments séparés par « ; », elle
+ * devient une liste à puces (mots et ponctuation inchangés).
  */
-export function decoupeParagraphes(body: string, max = 45): string[] {
-  const sortie: string[] = []
+export function decoupeParagraphes(body: string, max = 45): Morceau[] {
+  const sortie: Morceau[] = []
   for (const bloc of body.split(/\n{2,}/)) {
     const phrases = bloc.trim().split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÝÉ0-9«])/)
     let courant: string[] = []
     let mots = 0
+    const vider = () => {
+      if (courant.length) sortie.push(courant.join(' '))
+      courant = []
+      mots = 0
+    }
     for (const p of phrases) {
-      const n = p.split(/\s+/).length
-      if (courant.length && mots + n > max) {
-        sortie.push(courant.join(' '))
-        courant = []
-        mots = 0
+      const n = compteMots(p)
+      if (n > max) {
+        vider()
+        sortie.push(...decoupePhrase(p))
+        continue
       }
+      if (courant.length && mots + n > max) vider()
       courant.push(p)
       mots += n
     }
-    if (courant.length) sortie.push(courant.join(' '))
+    vider()
   }
   return sortie.filter(Boolean)
+}
+
+function compteMots(texte: string): number {
+  return texte.split(/\s+/).filter(Boolean).length
+}
+
+function decoupePhrase(phrase: string): Morceau[] {
+  const i = phrase.indexOf(' : ')
+  if (i < 0) return [phrase]
+  const lead = phrase.slice(0, i + 2)
+  const reste = phrase.slice(i + 3)
+  const elements = reste.split(/\s;\s/)
+  if (elements.length >= 3) {
+    return [{ lead, puces: elements.map((e, k) => (k < elements.length - 1 ? `${e} ;` : e)) }]
+  }
+  return [lead, reste]
 }

@@ -172,7 +172,7 @@ export default function Tarifs() {
         ]}
       />
 
-      <section className="container-site pb-12 pt-6 md:pb-16">
+      <section className="container-site pb-6 pt-6 md:pb-16">
         <p className="mx-auto max-w-3xl text-center text-[1.05rem] leading-relaxed text-slate-700">
           Une recherche de fuite d’eau coûte le plus souvent entre 200 et 400 € en France. Voici les fourchettes publiées par
           méthode, avec leur source, pour comparer avant de demander votre devis gratuit.

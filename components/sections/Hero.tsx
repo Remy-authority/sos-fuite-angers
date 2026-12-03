@@ -94,8 +94,11 @@ function HeroPage({ page }: { page: HeroPage }) {
   )
 }
 
-/** Ordinateur : la photo (rapport 2,36 au plus) couvre un bloc de la hauteur de l'écran. */
-const TAILLES_ORDI = '140vw'
+/**
+ * Ordinateur : la photo (rapport 2,36 au plus) couvre un bloc de la hauteur de l'écran, soit
+ * ~236 % de la hauteur sur un écran haut (1024 x 1180 : ~2 620 px), ~140 % de la largeur sinon.
+ */
+const TAILLES_ORDI = '(max-aspect-ratio: 5/3) 236vh, 140vw'
 /** Téléphone et tablette : bande au rapport 1,12 qui couvre la hauteur de l'écran (~2,3 fois sa largeur). */
 const TAILLES_TEL = '230vw'
 /** Version légère servie d'abord au téléphone, remplacée par la nette au chargement. */
