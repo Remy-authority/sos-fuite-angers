@@ -28,7 +28,6 @@ PHOTOS = {
     "recherche-fuite-encastree": ("services/recherche-fuite-encastree.jpg", 0.55),
     "recherche-fuite-piscine": ("services/recherche-fuite-piscine.jpg", 0.74),
     "urgence-fuite-eau": ("services/urgence-fuite-eau.jpg", 0.56),
-    "recherche-fuite-encastree-mur": ("services/recherche-fuite-encastree-mur.jpg", 0.5),
     "recherche-fuite-encastree-sol": ("services/recherche-fuite-encastree-sol.jpg", 0.58),
     "zone-sol": ("zones/zone-sol.jpg", 0.47),
     "zone-interieur": ("zones/zone-interieur.jpg", 0.6),
