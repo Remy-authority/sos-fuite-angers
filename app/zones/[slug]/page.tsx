@@ -125,8 +125,8 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
           <div>
             <h2 id="communes-titre" className="text-center font-display text-xl font-bold leading-tight text-nuit lg:text-left">Autres communes</h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-center text-[15px] sm:grid-cols-3 lg:grid-cols-2 lg:text-left" role="list">
-              {autres.map((z) => (
-                <li key={z.slug}>
+              {autres.map((z, i) => (
+                <li key={z.slug} className={i === autres.length - 1 && autres.length % 2 === 1 ? 'col-span-full' : undefined}>
                   <Link href={`/zones/${z.slug}`} className="font-medium text-primary underline-offset-2 hover:underline">
                     {z.name}
                   </Link>
