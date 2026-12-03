@@ -1,3 +1,13 @@
+## 04/12/2026 : bloc 1 partout + articles au nouveau format EN LIGNE (CEO du site, kickoff Rémy 30/11)
+Branche bloc1-partout fusionnée sur main (e8ee94c, contenu identique à a6f9735), GO Rémy « ok vas y ».
+- 8 zones, 6 prestations et /tarifs ouvrent sur le bloc 1 de l'accueil : photo plein cadre de la prestation (photos du site agrandies en local, scripts/photos-bloc1.py, 0 $) + formulaire court ; textes gardés mot pour mot, FAQ en bas.
+- Articles (#R89, demande Rémy 04/12) : components/sections/ArticleHero.tsx (photo bloc1 de la prestation liée, ordi /bloc1/ordi, tel /bloc1/tel, fil d'Ariane, catégorie, seul H1, description, date, temps de lecture, sans formulaire) + components/ui/FormulaireArticle.tsx (encart « Votre projet », LeadForm idPrefix « article- », avant le 3e intertitre). Modèle de page : 68 publiés et 20 brouillons, aucun texte touché.
+- Couvertures d'articles (1 600 px) trop petites pour le plein cadre ordinateur (nettete 0,44) : remplacées en haut par la photo de la prestation (2 880 px, 0,81 et plus).
+- Preuves sur a6f9735 : check-serie CODE 0 (5 contrôles), footprint CODE 0, nettete CODE 0, requêtes GSC 28/28 gardées, check-texte x3 CODE 0, vitesse mobile tenue (article 99/99, Trélazé 98/98, canalisation 98/97, Tarifs 99/98). Rouges acceptés : audit-design point 5 (schéma) sur prestations et Tarifs, déjà vrai en ligne ; points 4 et 12 sur l'article (titres intouchables #R89).
+- check-fin-de-site CODE 1 : seul défaut Resend sans trace (inchangé depuis le 18/11).
+- Indexation : accueil indexé, 79/86 pages ; seule page signalée /zones/les-ponts-de-ce (déjà dans Rank OS › Tâches › Indexation) ; rien d'autre envoyé. Mesure J+14 le 18/12.
+- Rank OS : entrée travaux + capture (cockpit 03a9d4b7f). Docteur : Rémy coche « Terminé ».
+
 ## 18/11/2026 : mise à jour complète EN LIGNE (CEO du site, kickoff Rémy)
 Rémy : « il est catastrophique. Il n'y a même pas de photo de prestation. On voit un mec Thomas Mercier ». Refait sur la branche maj-complete-18-11, fusionnée sur main (112e3ec), GO « je valide tout ».
 - Bloc 1 : caméra thermique plein écran, titre court, formulaire 3 étapes (projet au clic, puis Nom | Prénom, Téléphone | Code postal, précisions). Aperçu qui n'envoie rien (GET /api/contact = {"envoi":false} en preview).

@@ -16,9 +16,13 @@ une seule relecture à froid (Opus neuf) sur l'aperçu. Mac de 8 Go : un seul bu
 - [x] Build local, captures 390 / 485 / 820 / 1440 regardées, accueil 390 identique
 - [x] Push de la branche, aperçu + lien de partage
 - [x] Contrôles : check-nettete, audit-design 11 et 12, check-texte --interieure, footprint --depuis origin/main, vitesse mobile (3 mesures, médiane), curl des recherches, tout par controle.sh (533c8bf : nettete, design 11-12 sur 6 pages, texte x3, footprint complet, vitesse 97/99/99 → 98/98/98, 28 recherches gardées ; Trélazé passé sur la photo urgence, mur flou derrière le titre)
-- [ ] Relecture à froid (1 sous-agent Opus neuf), chaque défaut revérifié
-- [ ] Compte rendu à Rémy + question du GO
-- [ ] Après GO : merge, curl 200, Rank OS (travaux + capture), Docteur « Terminé », indexation des seules pages non indexées, mesure J+14, docs/ETAT.md, check-fin-de-site CODE 0
+- [x] Relecture à froid (1 sous-agent Opus neuf), chaque défaut revérifié (piscine recadrée 0,74 → 0,70)
+- [x] Compte rendu à Rémy + question du GO
+- [x] Articles au nouveau format #R89 (demande Rémy 04/12) : ArticleHero (photo de la prestation, ordi et tel), FormulaireArticle avant la 3e partie, 68 publiés + 20 brouillons par le modèle de page (a6f9735)
+- [x] Après GO (Rémy « ok vas y », 04/12) : merge e8ee94c, curl 200 vrais titres, Rank OS travaux + capture (cockpit 03a9d4b7f), indexation : rien à envoyer (seule page non indexée déjà dans l'onglet), docs/ETAT.md
+- [ ] Docteur « Terminé » : à cocher par Rémy sur la carte
+- [ ] Mesure J+14 le 18/12 : clics, vues, formulaires commencés sur zones, prestations, Tarifs et articles
+- [ ] check-fin-de-site CODE 1 : seul défaut = Resend sans trace (aucun envoi depuis la création ; demande test interdite tant que le formulaire ne change pas, #R47)
 
 ## Recherches à protéger (90 j) : chaque expression doit rester dans le HTML de sa page
 - Toutes les zones et prestations : « recherche de fuite angers »
