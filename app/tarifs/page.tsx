@@ -3,13 +3,16 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { buildMetadata } from '@/lib/seo'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
+import Hero from '@/components/sections/Hero'
+import { largeurTitre } from '@/lib/largeur-titre'
 import Faq from '@/components/ui/Faq'
 import CtaBanner from '@/components/ui/CtaBanner'
 import Apparition from '@/components/ui/Apparition'
 
 /**
  * Page Tarifs (règles #R46 et #R50, 18/11/2026) : reliée depuis le pied de page, la page des
- * prestations et un paragraphe seulement, jamais au menu ni au bloc 1. Chaque fourchette cite sa
+ * prestations et un paragraphe seulement, jamais au menu ni au bloc 1. Bloc 1 de l'accueil depuis
+ * le 30/11/2026 : photo de la prestation, une fourchette déjà sourcée plus bas, le formulaire court. Chaque fourchette cite sa
  * source publique ; aucun prix maison inventé, le prix exact vient du devis.
  */
 export const metadata: Metadata = buildMetadata({
@@ -19,6 +22,9 @@ export const metadata: Metadata = buildMetadata({
   path: '/tarifs',
   ogImage: '/services/detection-fuite-non-destructive.jpg',
 })
+
+/** Titre du bloc 1, sur deux lignes. */
+const TITRE: [string, string] = ['Prix d’une recherche', 'de fuite à Angers']
 
 /** Échelle commune des barres, en euros. */
 const ECHELLE = 600
@@ -149,6 +155,16 @@ const FAQ = [
 export default function Tarifs() {
   return (
     <>
+      <Hero
+        page={{
+          surtitre: 'Tarifs',
+          titre: TITRE,
+          largeurEm: largeurTitre(TITRE),
+          phrase: 'Le plus souvent entre 200 et 400 € en France, selon la méthode.',
+          photo: 'zone-interieur',
+          alt: 'Technicien qui contrôle le bas d’un mur de salon avec une caméra thermique',
+        }}
+      />
       <Breadcrumbs
         items={[
           { name: 'Accueil', path: '/' },
@@ -156,29 +172,11 @@ export default function Tarifs() {
         ]}
       />
 
-      <section className="container-site pb-10 pt-6 md:pb-14">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="text-center lg:col-span-7 lg:text-left">
-            <p className="surtitre justify-center lg:justify-start">Tarifs</p>
-            <h1 className="font-display text-[1.75rem] font-bold leading-tight text-nuit sm:text-4xl md:text-[2.6rem]">
-              Prix d’une recherche de fuite à Angers
-            </h1>
-            <p className="mt-5 text-[1.05rem] leading-relaxed text-slate-700">
-              Une recherche de fuite d’eau coûte le plus souvent entre 200 et 400 € en France. Voici les fourchettes publiées par
-              méthode, avec leur source, pour comparer avant de demander votre devis gratuit.
-            </p>
-          </div>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-panel shadow-panel lg:col-span-5">
-            <Image
-              src="/services/detection-fuite-non-destructive.jpg"
-              alt="Technicien qui localise une fuite d’eau dans un mur avec une caméra thermique"
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
+      <section className="container-site pb-12 pt-6 md:pb-16">
+        <p className="mx-auto max-w-3xl text-center text-[1.05rem] leading-relaxed text-slate-700">
+          Une recherche de fuite d’eau coûte le plus souvent entre 200 et 400 € en France. Voici les fourchettes publiées par
+          méthode, avec leur source, pour comparer avant de demander votre devis gratuit.
+        </p>
       </section>
 
       <section className="section bg-neige" aria-labelledby="fourchettes-titre">

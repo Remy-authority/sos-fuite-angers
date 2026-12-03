@@ -51,5 +51,12 @@
   "imageAlt": "Caméra thermique tenue en main face au bas d'un mur, trace de fuite visible à l'écran",
   "population": 16333,
   "distanceKm": 7.2,
-  "codeInsee": "49353"
+  "codeInsee": "49353",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Trélazé"
+    ],
+    "phrase": "Ancienne cité ardoisière : maisons ouvrières et pavillons récents."
+  }
 }

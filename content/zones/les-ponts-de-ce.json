@@ -52,5 +52,12 @@
   "imageAlt": "Caméra thermique tenue à deux mains devant un mur blanc, image de fuite bleue sur l'écran",
   "population": 13149,
   "distanceKm": 7.2,
-  "codeInsee": "49246"
+  "codeInsee": "49246",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "aux Ponts-de-Cé"
+    ],
+    "phrase": "Bords de Loire : vraie fuite d'eau ou humidité venue du sol ?"
+  }
 }

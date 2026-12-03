@@ -31,6 +31,12 @@ export interface ContentBlock {
   imageCaption?: string
 }
 
+/** Bloc 1 des pages intérieures (Rémy 30/11/2026) : le titre sur deux lignes et une phrase propre à la page. */
+export interface Bloc1 {
+  titre: [string, string]
+  phrase: string
+}
+
 export interface Service {
   slug: string
   /** Intitulé court (nav / carte). */
@@ -53,6 +59,7 @@ export interface Service {
   order: number
   /** Image hero de la page service (chemin public). */
   image?: string
+  bloc1: Bloc1
 }
 
 export interface Zone {
@@ -78,6 +85,7 @@ export interface Zone {
   distanceKm?: number
   codeInsee?: string
   faq: FaqItem[]
+  bloc1: Bloc1
 }
 
 export interface Article {

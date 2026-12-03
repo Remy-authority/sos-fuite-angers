@@ -51,5 +51,12 @@
   "imageAlt": "Technicien à genoux sur une pelouse, casque sur les oreilles, qui écoute une canalisation enterrée devant une maison",
   "population": 15251,
   "distanceKm": 3.7,
-  "codeInsee": "49015"
+  "codeInsee": "49015",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Avrillé"
+    ],
+    "phrase": "Au nord d'Angers, l'arrivée d'eau passe souvent sous la pelouse."
+  }
 }

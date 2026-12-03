@@ -51,5 +51,12 @@
   "imageAlt": "Technicien accroupi dans un salon qui balaie le bas d'un mur avec une caméra thermique",
   "population": 9720,
   "distanceKm": 6.1,
-  "codeInsee": "49267"
+  "codeInsee": "49267",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Saint-Barthélemy-d'Anjou"
+    ],
+    "phrase": "Des pavillons des années 1970 et 1980 aux réseaux d'eau d'origine."
+  }
 }

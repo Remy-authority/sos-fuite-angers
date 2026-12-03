@@ -51,5 +51,12 @@
   "imageAlt": "Technicien agenouillé au bord d'une piscine, en train de contrôler une pièce à sceller du bassin",
   "population": 5732,
   "distanceKm": 5.5,
-  "codeInsee": "49020"
+  "codeInsee": "49020",
+  "bloc1": {
+    "titre": [
+      "Recherche de fuite d'eau",
+      "à Beaucouzé"
+    ],
+    "phrase": "À l'ouest d'Angers, des maisons individuelles, beaucoup avec piscine."
+  }
 }
