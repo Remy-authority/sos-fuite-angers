@@ -1,3 +1,15 @@
+## 20/12/2026 : stock de brouillons rechargé (carte Docteur DOC2012 M3, GO Rémy 20/12)
+Résumé :
+- 41 brouillons au format de la carte : 11 anciens repris (067 à 077), 30 neufs (078 à 107), une vraie question cherchée chacun, aucune image d'avance.
+- 067 publié par le test du workflow (906d5ae), curl 200, tableau rendu, 2 images regardées ; reste 40 brouillons à 3 par semaine (lun, mer, ven), dernier le 22/03/2027.
+- Tableaux dans les articles (remark-gfm + styles), garde-fou `publish-next-draft.mjs --verifier` (refuse un brouillon hors limites), plan dans docs/PLAN-EDITORIAL.md.
+- Contrôles sur 64f99d8 : check-footprint CODE 0 « OK : aucun copier-coller ni paraphrase proche détectés » ; check-fin-de-site CODE 1, seul défaut Resend sans trace (formulaire inchangé, aucun test).
+- Rank OS : parSemaine 3, releveLe 2026-12-20, autoblogEndsAt 2027-03-22, entrée travaux (cockpit eabe3fd14) ; tâche D-sos-fuite-angers-M3 cochée (efcbbbcd3). Docteur : Rémy coche « Terminé ».
+
+Search Console 28 jours : 10 clics, 1 876 vues, position 31,8 (90 jours : 35 clics, 3 933 vues, position 32,2 ; 89 pages indexées sur 98).
+Top 10 des requêtes sur 90 jours (vues, position, toutes à 0 clic) : recherche de fuite angers (320, 60,0) ; recherche de fuite cholet (190, 81,4) ; recherche de fuite saumur (94, 77,7) ; fuite lave vaisselle (90, 68,7) ; détection de fuite angers (70, 31,3) ; fuite circuit chauffage (45, 27,5) ; vanne bloqué (40, 45,3) ; vanne bloquée (36, 19,8) ; recherche de fuite 49 (34, 48,8) ; fuite chaudiere (33, 28,2).
+Doublons écartés : vanne bloquée, assureur en copropriété, eau au fond du lave-vaisselle, vice caché (déjà publiés) ; 0 fusion. Affirmations locales non sourcées adoucies dans 067, 068, 071, 076, 079, 084.
+
 ## 04/12/2026 : bloc 1 partout + articles au nouveau format EN LIGNE (CEO du site, kickoff Rémy 30/11)
 Branche bloc1-partout fusionnée sur main (e8ee94c, contenu identique à a6f9735), GO Rémy « ok vas y ».
 - 8 zones, 6 prestations et /tarifs ouvrent sur le bloc 1 de l'accueil : photo plein cadre de la prestation (photos du site agrandies en local, scripts/photos-bloc1.py, 0 $) + formulaire court ; textes gardés mot pour mot, FAQ en bas.

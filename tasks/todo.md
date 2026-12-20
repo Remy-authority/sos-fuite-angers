@@ -8,10 +8,12 @@ Kickoff : carte du Docteur, suivi à la lettre. Aucun sous-agent. Verrou lourd p
 - [x] Garde-fou : publish-next-draft --verifier --tous CODE 0 (41 publiables), faux brouillon refusé
 - [x] Tableaux rendus (remark-gfm + styles), plan éditorial docs/PLAN-EDITORIAL.md, cron lun/mer/ven gardé
 - [x] Relecture à froid de 8 brouillons, affirmations locales non sourcées adoucies
-- [ ] Paraphrase interne à 0, build et preuve du tableau
-- [ ] Commit, check-footprint et check-fin-de-site par controle.sh
-- [ ] Push, un passage du workflow, article test regardé (2 images, curl 200)
-- [ ] Rank OS : parSemaine 3, releveLe, autoblogEndsAt 2027-03-22, travaux ; tâche D-sos-fuite-angers-M3 cochée
+- [x] Paraphrase interne à 0, build et preuve du tableau
+- [x] Commit, check-footprint et check-fin-de-site par controle.sh
+- [x] Push, un passage du workflow, article test regardé (2 images, curl 200)
+- [x] Rank OS : parSemaine 3, releveLe, autoblogEndsAt 2027-03-22, travaux ; tâche D-sos-fuite-angers-M3 cochée
+- [ ] Docteur « Terminé » : à cocher par Rémy sur la carte
+- [ ] check-fin-de-site CODE 1 : seul défaut Resend sans trace (aucun test tant que le formulaire ne change pas)
 
 # TODO sos-fuite-angers.fr : bloc 1 de l'accueil sur les zones, les prestations et Tarifs (kickoff Rémy 30/11/2026)
 Branche `bloc1-partout`, jamais main. Un aperçu, mise en ligne au GO de Rémy. Ancien TODO : tasks/todo-archive.md (grep).
