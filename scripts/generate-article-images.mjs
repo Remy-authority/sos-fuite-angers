@@ -75,17 +75,18 @@ if (!raw.startsWith('---') || finFrontmatter === -1) {
 let frontmatterBrut = raw.slice(0, finFrontmatter + 4)
 let body = raw.slice(finFrontmatter + 4)
 
-/** Prompt commun : ancrage local + consignes de rendu. */
+/**
+ * Prompt commun, en 5 phrases ANGLAISES (20/12/2026, leçon portefeuille #L637) : la longue
+ * consigne française d'avant donnait des images hors sujet à FLUX. La scène vient d'abord,
+ * lue dans `imageEn` / `visuelEn` du brouillon (anglais), sinon dans `coverAlt` / `visuelAlt`.
+ */
 function habillerPrompt(scene) {
   return [
-    `Photographie documentaire professionnelle, réaliste, haute qualité.`,
-    `Sujet : ${scene}`,
-    `Lieu : ${style.contexte}. Décor, matériaux et architecture cohérents avec cette région française.`,
-    `Métier illustré : ${style.metier}.`,
-    `Ambiance : ${style.ambiance}`,
-    `Lumière naturelle, cadrage soigné, profondeur de champ photographique.`,
-    `Ne pas incruster de texte, de filigrane ni de mention en surimpression.`,
-    `Éviter de montrer des personnes en pied ou des visages reconnaissables ; si une main apparaît, une seule main visible, anatomie correcte.`,
+    `Realistic interior photograph: ${scene}.`,
+    'Setting: a home in Angers, western France, white tufa stone walls, blue slate roofs, tidy and dry rooms after repair.',
+    'Calm reassuring mood, soft natural daylight, warm orange and water blue tones, 35 mm lens, interior photographer framing.',
+    'No people in full view and no faces; if a hand appears, only one hand with correct anatomy.',
+    'No text, no letters, no logo, no watermark, no document, no active leak, no flooding, no dramatic close-up of damage.',
   ].join(' ')
 }
 
@@ -266,15 +267,15 @@ async function main() {
       // qui passe elle-même par le garde-fou, au lieu d'arrêter le passage.
       console.log(`  couverture pré-existante refusée par le garde-fou (${coverRel}) : ${verdict.motif} ; remplacée par une image neuve`)
       fs.unlinkSync(coverDest)
-      const sceneCover = fm.coverAlt || fm.title || slug
+      const sceneCover = fm.imageEn || fm.coverAlt || fm.title || slug
       const octets = await genererAvecReprises(habillerPrompt(sceneCover), 'couverture')
       await ecrireJpeg(octets, coverDest)
     } else {
       console.log(`  couverture déjà présente, conservée et contrôlée : ${coverRel}`)
     }
   } else {
-    // Sans coverAlt, le titre de l'article fait une description de scène acceptable.
-    const sceneCover = fm.coverAlt || fm.title || slug
+    // Scène anglaise du brouillon d'abord, sinon coverAlt, sinon le titre.
+    const sceneCover = fm.imageEn || fm.coverAlt || fm.title || slug
     const octets = await genererAvecReprises(habillerPrompt(sceneCover), 'couverture')
     await ecrireJpeg(octets, coverDest)
   }
@@ -306,7 +307,8 @@ async function main() {
     const suite = body.split('\n').slice(cible.index + 1).join(' ').replace(/\s+/g, ' ').trim()
     const extrait = suite.slice(0, 320)
 
-    const scene = `${cible.titre}. Éléments concrets à représenter, tirés du texte : ${extrait}`
+    // Scène décrite par le brouillon (visuelEn, sinon visuelAlt) ; à défaut, la section.
+    const scene = fm.visuelEn || fm.visuelAlt || `${cible.titre}. ${extrait}`
     const octets = await genererAvecReprises(habillerPrompt(scene), 'visuel de corps')
 
     // Le visuel suit la convention du site, déduite du chemin de la couverture :
@@ -315,7 +317,7 @@ async function main() {
     const cheminVisuel = coverParArticle ? `/conseils/${slug}/corps-1.jpg` : `/conseils/${slug}-1.jpg`
     await ecrireJpeg(octets, path.join(PUBLIC, cheminVisuel.replace(/^\//, '')))
 
-    const alt = cible.titre.replace(/"/g, '')
+    const alt = (fm.visuelAlt || cible.titre).replace(/"/g, '')
     body = insererVisuel(body, cible.index, `![${alt}](${cheminVisuel})`)
     fs.writeFileSync(articlePath, frontmatterBrut + body)
     console.log(`  visuel inséré après la section « ${cible.titre} »`)

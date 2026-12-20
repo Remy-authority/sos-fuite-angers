@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 import {
   getArticle,
   getArticles,
@@ -110,7 +111,11 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <div key={i}>
             {i === 1 && <FormulaireArticle />}
             <div className="prose-content article-prose mx-auto max-w-3xl">
-              <MDXRemote source={md} components={mdxComponents} />
+              <MDXRemote
+                source={md}
+                components={mdxComponents}
+                options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+              />
             </div>
           </div>
         ))}

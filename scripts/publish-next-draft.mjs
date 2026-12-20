@@ -33,6 +33,58 @@ function todayParis() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
 }
 
+/**
+ * Contrôle d'un brouillon AVANT publication. Renvoie la liste des refus (vide = publiable).
+ *  - titre SERVI 30-60 caractères (metaTitle sinon title, suffixe « , <marque> » compris quand il
+ *    tient, même calcul que lib/seo.ts titreServi) et description servie 120-160 (#R50, 18/11/2026) ;
+ *  - FAQ du frontmatter : 3 questions au moins (20/12/2026, carte Docteur M3) ;
+ *  - aucun tiret long (règle du portefeuille) ;
+ *  - aucune image faite d'avance : ni fichier public/conseils/<slug>*, ni image dans le corps
+ *    (#L600 : une image d'avance est gardée par le générateur et bloque l'image du jour).
+ */
+export function controlerBrouillon(raw, draftFile) {
+  const refus = []
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!m) return [`${draftFile} n'a pas de frontmatter YAML (--- … ---)`]
+  const fm = m[1]
+  const corps = raw.slice(m[0].length)
+  const champ = (k) => (fm.match(new RegExp(`^${k}:\\s*"(.*)"\\s*$`, 'm')) || [])[1]
+  const config = fs.readFileSync(path.join(ROOT, 'config', 'site.config.ts'), 'utf8')
+  const marque = (config.match(/businessName:\s*["'`](.+?)["'`]/) || [])[1] || ''
+  const titre = champ('metaTitle') || champ('title') || ''
+  const desc = champ('metaDescription') || champ('description') || ''
+  const suffixe = marque ? `, ${marque}`.length : 0
+  const titreServi = titre.length + suffixe <= 60 ? titre.length + suffixe : titre.length
+  if (titreServi < 30 || titreServi > 60) refus.push(`titre servi ${titreServi} caractères (30-60)`)
+  if (desc.length < 120 || desc.length > 160) refus.push(`description ${desc.length} caractères (120-160)`)
+  const questions = (fm.match(/^\s*-\s*q:/gm) || []).length
+  if (questions < 3) refus.push(`FAQ de ${questions} question(s) (3 au moins)`)
+  if (raw.includes('\u2014')) refus.push('tiret long présent')
+  const slug = draftFile.replace(/\.mdx$/, '').replace(/^\d+[-_]/, '')
+  const images = fs.existsSync(PUBLIC_CONSEILS)
+    ? fs.readdirSync(PUBLIC_CONSEILS).filter((f) => f === slug || f.startsWith(`${slug}-`) || f.startsWith(`${slug}.`))
+    : []
+  if (images.length) refus.push(`image faite d'avance : public/conseils/${images.join(', ')}`)
+  if (/!\[[^\]]*\]\(|<Figure|<Image/.test(corps)) refus.push("image déjà présente dans le corps")
+  return refus
+}
+
+// Mode contrôle seul, sans rien publier : `node scripts/publish-next-draft.mjs --verifier <fichier.mdx> [...]`
+// ou `--verifier --tous` pour tout le stock. Code 1 si un brouillon est refusé.
+if (process.argv[2] === '--verifier') {
+  const cibles = process.argv[3] === '--tous'
+    ? fs.readdirSync(DRAFTS).filter((f) => f.endsWith('.mdx')).sort().map((f) => path.join(DRAFTS, f))
+    : process.argv.slice(3)
+  let ko = 0
+  for (const f of cibles) {
+    const refus = controlerBrouillon(fs.readFileSync(f, 'utf8'), path.basename(f))
+    if (refus.length) { ko++; console.log(`REFUSÉ ${path.basename(f)} : ${refus.join(' ; ')}`) }
+    else console.log(`ok ${path.basename(f)}`)
+  }
+  console.log(ko ? `ECHEC : ${ko} brouillon(s) refusé(s) sur ${cibles.length}` : `OK : ${cibles.length} brouillon(s) publiable(s)`)
+  process.exit(ko ? 1 : 0)
+}
+
 const drafts = fs.existsSync(DRAFTS)
   ? fs.readdirSync(DRAFTS).filter((f) => f.endsWith('.mdx')).sort()
   : []
@@ -66,21 +118,9 @@ if (!fmMatch) {
 }
 let fm = fmMatch[1]
 
-// Verrou des longueurs (règle #R50, 18/11/2026) : titre SERVI 30-60 caractères (metaTitle sinon
-// title, suffixe « , <marque> » compris quand il tient, même calcul que lib/seo.ts titreServi)
-// et description servie 120-160 (metaDescription sinon description). Hors limites = refus.
-const champ = (k) => (fm.match(new RegExp(`^${k}:\\s*"(.*)"\\s*$`, 'm')) || [])[1]
-const config = fs.readFileSync(path.join(ROOT, 'config', 'site.config.ts'), 'utf8')
-const marque = (config.match(/businessName:\s*["'`](.+?)["'`]/) || [])[1] || ''
-const titre = champ('metaTitle') || champ('title') || ''
-const desc = champ('metaDescription') || champ('description') || ''
-const suffixe = marque ? `, ${marque}`.length : 0
-const titreServi = titre.length + suffixe <= 60 ? titre.length + suffixe : titre.length
-if (titreServi < 30 || titreServi > 60 || desc.length < 120 || desc.length > 160) {
-  console.error(
-    `::error::${draftFile} refusé : titre servi ${titreServi} caractères (30-60), description ${desc.length} (120-160). ` +
-      'Ajoutez metaTitle / metaDescription dans le frontmatter. Publication annulée.'
-  )
+const refus = controlerBrouillon(raw, draftFile)
+if (refus.length) {
+  console.error(`::error::${draftFile} refusé : ${refus.join(' ; ')}. Publication annulée.`)
   process.exit(1)
 }
 

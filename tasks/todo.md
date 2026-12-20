@@ -1,3 +1,18 @@
+# TODO sos-fuite-angers.fr : recharge des brouillons, carte Docteur DOC2012 M3 (GO Rémy 20/12/2026)
+Kickoff : carte du Docteur, suivi à la lettre. Aucun sous-agent. Verrou lourd partagé avec toiture-saint-quentin.fr.
+
+## Plan
+- [x] Données : Search Console 16 mois, 90 j, 28 j, requêtes et pages (10 clics, 1 876 vues, position 31,8 sur 28 j)
+- [x] Inventaire : 77 publiés, 11 anciens brouillons (067 à 077), doublons écartés (vanne bloquée, assureur en copropriété, lave-vaisselle, vice caché)
+- [x] 11 anciens brouillons repris aux exigences de la carte, 30 neufs (078 à 107), 0 image créée d'avance
+- [x] Garde-fou : publish-next-draft --verifier --tous CODE 0 (41 publiables), faux brouillon refusé
+- [x] Tableaux rendus (remark-gfm + styles), plan éditorial docs/PLAN-EDITORIAL.md, cron lun/mer/ven gardé
+- [x] Relecture à froid de 8 brouillons, affirmations locales non sourcées adoucies
+- [ ] Paraphrase interne à 0, build et preuve du tableau
+- [ ] Commit, check-footprint et check-fin-de-site par controle.sh
+- [ ] Push, un passage du workflow, article test regardé (2 images, curl 200)
+- [ ] Rank OS : parSemaine 3, releveLe, autoblogEndsAt 2027-03-22, travaux ; tâche D-sos-fuite-angers-M3 cochée
+
 # TODO sos-fuite-angers.fr : bloc 1 de l'accueil sur les zones, les prestations et Tarifs (kickoff Rémy 30/11/2026)
 Branche `bloc1-partout`, jamais main. Un aperçu, mise en ligne au GO de Rémy. Ancien TODO : tasks/todo-archive.md (grep).
 Règles lues : ../tasks/regle-mise-a-jour-site.md, ../tasks/regle-formulaire.md. Aucun sous-agent pour le code ni les textes ;
